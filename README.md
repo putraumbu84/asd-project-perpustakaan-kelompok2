@@ -72,11 +72,10 @@ asd-project-perpustakaan-kelompok2/
 | Agustian Vianney Calado Jandu | F2 Tampilkan Semua Buku dan F5 Filter Genre | buku.py: tampilkan_semua_buku(), cetak_tabel(), hitung_ringkasan(), potong_teks(), filter_buku_by_genre() |
 | Marselus Salvano Tikung | F3 Cari Buku dan F4 Update Status | buku.py: cari_buku(), cari_berdasarkan_kode(), cari_berdasarkan_judul(), cari_indeks_by_kode(), kode_sudah_ada(), update_status_buku(), cetak_detail() |
 | Justin Putra Oktavian Lou | F6 Hapus Buku dan pengujian otomatis | buku.py: hapus_buku(), minta_konfirmasi(); uji_fitur.py |
-
 | Viggrius Dangkur | Tahap 2-4: commit modul riwayat, undo, dan antrean beserta integrasi ke menu | riwayat.py, undo.py, antrean.py, main.py, buku.py (commit 49cb04b) |
 | Justin Putra Oktavian Lou | Tahap 2: pengujian tambahan riwayat | uji_riwayat_tambahan.py (commit 851a88d) |
 | Agustian Vianney Calado Jandu | Tahap 3: dokumentasi Undo (Stack) | README.md, bagian Tahap 3 (commit fff156d) |
-| Marselus Salvano Tikung | Tahap 4: dokumentasi antrean (Queue) | README.md, bagian Tahap 4 (isi setelah commit Marselus tercatat atas namanya) |
+| Marselus Salvano Tikung | Tahap 4: pembaruan dokumentasi README (commit 24fc575) | README.md |
 | Putra Umbu Tonga Wohangara | Tahap 2-4: pembaruan pembagian tugas dan dokumentasi | README.md |
 
 ## Tahap 2 sampai 4
