@@ -87,7 +87,6 @@ mengosongkan stack Undo karena aksi tersebut tidak dapat dibalik.
 
 Pengujian: `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
 
-## Rencana Berikutnya
 ## Tahap 3 - Undo Aksi dengan Stack
 
 Fitur Undo memakai struktur data **Stack** (LIFO: Last In, First Out), sehingga aksi yang dibatalkan selalu aksi yang paling terakhir dilakukan. Stack ini terpisah dari riwayat. Riwayat adalah catatan permanen, sedangkan stack hanya daftar kerja sementara untuk membatalkan aksi.
@@ -118,5 +117,31 @@ Fitur Undo memakai struktur data **Stack** (LIFO: Last In, First Out), sehingga 
 - Aksi Layani Antrean (Tahap 4) mengosongkan stack Undo, karena aksi tersebut tidak dapat dibalik.
 
 **Pengujian:** `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
+## Tahap 4 - Antrean Pemesanan dengan Queue
+
+Fitur antrean memakai struktur data **Queue** (FIFO: First In, First Out), sehingga pemesan yang masuk lebih dulu dilayani lebih dulu. Pemesan hanya bisa antre untuk buku yang sedang berstatus Dipinjam. Antrean berlaku untuk seluruh koleksi, jadi urutan layani mengikuti urutan masuk, apa pun bukunya.
+
+**File:** `antrean.py` (class `Queue` berbasis `collections.deque` dengan operasi `enqueue`, `dequeue`, `front`, `is_empty`, `size`, `to_list`, dan `kosongkan`). `enqueue` dan `dequeue` bernilai O(1).
+
+| Kode | Fitur | Menu | Keterangan |
+|------|-------|------|------------|
+| Q1 | Masuk antrean | 12 | `masuk_antrean()` mencatat nama pemesan dan waktu masuk. Elemen hanya menyimpan kode buku, nama pemesan, dan waktu masuk. |
+| Q2 | Layani antrean | 13 | `layani_antrean()` menampilkan pemesan terdepan, meminta konfirmasi (y/n), lalu meminjamkan buku kepadanya. |
+| Q3 | Lihat antrean | 14 | `lihat_antrean()` menampilkan seluruh antrean sesuai urutan masuk. |
+| Q4 | Lihat terdepan | 14 | `lihat_terdepan()` menampilkan pemesan terdepan tanpa mengeluarkannya, tampil di bagian bawah menu 14. |
+| Q5 | Hitung antrean | 14 | `hitung_antrean()` menampilkan jumlah pemesan yang menunggu, tampil di bagian bawah menu 14. |
+| Q6 | Catat riwayat dan reset Undo | otomatis | `catat_dan_reset_undo()` dipanggil setelah layani berhasil. |
+
+**Aturan dan validasi:**
+- Kode buku harus ada di koleksi. Jika tidak, pendaftaran antrean ditolak.
+- Buku berstatus Tersedia tidak perlu antre, jadi pendaftaran ditolak dan petugas diminta meminjamkan langsung.
+- Nama yang sama tidak boleh mendaftar dua kali untuk buku yang sama (huruf besar/kecil tidak dibedakan). Nama yang sama boleh antre untuk buku yang berbeda.
+- Pemesan terdepan baru dilayani jika bukunya sudah dikembalikan (berstatus Tersedia). Jika belum, antrean tidak berubah.
+- Jika buku yang dipesan sudah dihapus dari koleksi, pesanan dikeluarkan dari antrean.
+- Jika konfirmasi dijawab `n`, pelayanan dibatalkan dan antrean tidak berubah.
+- Setelah layani berhasil, aksi `LAYANI` dicatat di riwayat dan stack Undo dikosongkan, karena aksi layani tidak dapat dibalik.
+
+**Pengujian:** `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
+## Rencana Berikutnya
 
 Tree (kategori genre) dan Sorting.
