@@ -63,7 +63,6 @@ asd-project-perpustakaan-kelompok2/
 |-- uji_fitur.py     # Pengujian otomatis Tahap 1 sampai 4
 `-- README.md        # Dokumentasi
 ```
-
 ## 5. Pembagian Tugas
 
 | Anggota | Bagian yang Dikerjakan | File / Fungsi |
@@ -148,6 +147,7 @@ Fitur antrean memakai struktur data **Queue** (FIFO: First In, First Out), sehin
 - Setelah layani berhasil, aksi `LAYANI` dicatat di riwayat dan stack Undo dikosongkan, karena aksi layani tidak dapat dibalik.
 
 **Pengujian:** `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
+
 ## Rencana Berikutnya
 
 Tree (kategori genre) dan Sorting.
