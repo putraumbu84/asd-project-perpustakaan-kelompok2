@@ -88,5 +88,35 @@ mengosongkan stack Undo karena aksi tersebut tidak dapat dibalik.
 Pengujian: `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
 
 ## Rencana Berikutnya
+## Tahap 3 - Undo Aksi dengan Stack
+
+Fitur Undo memakai struktur data **Stack** (LIFO: Last In, First Out), sehingga aksi yang dibatalkan selalu aksi yang paling terakhir dilakukan. Stack ini terpisah dari riwayat. Riwayat adalah catatan permanen, sedangkan stack hanya daftar kerja sementara untuk membatalkan aksi.
+
+**File:** `undo.py` (class `Stack` dengan operasi `push`, `pop`, `peek`, `is_empty`, `size`, dan `kosongkan`, semuanya O(1)).
+
+| Kode | Fitur | Menu | Keterangan |
+|------|-------|------|------------|
+| U1 | Rekam aksi ke stack | otomatis | `rekam_undo()` dipanggil setelah Tambah Buku (F1), Update Status (F4), dan Hapus Buku (F6) berhasil. |
+| U2 | Pembalikan per jenis aksi | otomatis | `balikkan_aksi()` membalik efek aksi sesuai jenisnya, lihat tabel di bawah. |
+| U3 | Undo aksi terakhir | 10 | `undo_aksi_terakhir()` menampilkan aksi yang akan dibatalkan, meminta konfirmasi (y/n), lalu membatalkannya. |
+| U4 | Catat UNDO di riwayat | otomatis | Setiap Undo yang berhasil dicatat sebagai aksi `UNDO` di riwayat. Catatan lama tidak dihapus. |
+| U5 | Lihat aksi terakhir | 11 | `lihat_aksi_terakhir()` menampilkan aksi teratas stack tanpa mengeluarkannya. |
+
+**Cara Undo membalik tiap aksi:**
+
+| Aksi yang dilakukan | Yang dilakukan Undo | Data yang disimpan di stack |
+|---------------------|---------------------|-----------------------------|
+| Tambah buku | Buku dihapus dari koleksi | Kode buku |
+| Update status | Status dikembalikan ke status lama | Status lama |
+| Hapus buku | Buku dipulihkan di posisi semula, jadi urutan koleksi sama seperti sebelumnya | Data buku lengkap dan posisinya |
+
+**Aturan dan validasi:**
+- Jika stack kosong, program menampilkan pesan bahwa tidak ada aksi yang dapat dibatalkan.
+- Undo hanya berjalan setelah petugas mengonfirmasi dengan `y`. Jika menjawab `n`, Undo dibatalkan dan stack tidak berubah.
+- Jika buku yang akan dibalik sudah tidak ada di koleksi, Undo ditolak dan aksi tetap berada di stack.
+- Setelah Undo berhasil, program menampilkan sisa aksi yang masih dapat dibatalkan.
+- Aksi Layani Antrean (Tahap 4) mengosongkan stack Undo, karena aksi tersebut tidak dapat dibalik.
+
+**Pengujian:** `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
 
 Tree (kategori genre) dan Sorting.
