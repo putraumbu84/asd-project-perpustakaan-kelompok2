@@ -1,6 +1,9 @@
 """
 buku.py - Modul data buku (Tahap 1: Array & Struct)
 
+Catatan Tahap 2-4: setiap aksi tambah, update status, dan hapus yang berhasil
+otomatis dicatat ke riwayat (riwayat.py) dan direkam ke stack Undo (undo.py).
+
 Seluruh koleksi buku disimpan dalam sebuah list (Array) yang setiap
 elemennya adalah dictionary (Struct) dengan 6 atribut wajib:
 kode_buku, judul, pengarang, genre, tahun_terbit, status.
@@ -10,6 +13,9 @@ Data hanya disimpan di memori, sehingga hilang saat program ditutup
 """
 
 from datetime import date
+
+import riwayat
+import undo
 
 # ---------------------------------------------------------------------
 # Konstanta
@@ -227,6 +233,9 @@ def tambah_buku():
         isian[nama_field] = nilai
 
     koleksi_buku.append(buat_buku(**isian))
+    riwayat.catat_riwayat(riwayat.AKSI_TAMBAH, isian["kode_buku"],
+                          isian["judul"], "Buku baru ditambahkan")
+    undo.rekam_undo(undo.JENIS_TAMBAH, isian["kode_buku"])
     print("[OK] Buku '%s' dengan kode %s berhasil ditambahkan ke koleksi."
           % (isian["judul"], isian["kode_buku"]))
 
@@ -327,6 +336,12 @@ def update_status_buku():
 
     status_lama = buku["status"]
     buku["status"] = status_baru
+    aksi = (riwayat.AKSI_PINJAM if status_baru == STATUS_DIPINJAM
+            else riwayat.AKSI_KEMBALI)
+    riwayat.catat_riwayat(aksi, buku["kode_buku"], buku["judul"],
+                          "%s -> %s" % (status_lama, status_baru))
+    undo.rekam_undo(undo.JENIS_UPDATE_STATUS, buku["kode_buku"],
+                    {"status_lama": status_lama})
     print("[OK] Buku '%s' berhasil %s. Status diubah: %s menjadi %s."
           % (buku["judul"], kata_kerja, status_lama, status_baru))
 
@@ -387,5 +402,9 @@ def hapus_buku():
         return
 
     koleksi_buku.pop(indeks)
+    riwayat.catat_riwayat(riwayat.AKSI_HAPUS, buku["kode_buku"],
+                          buku["judul"], "Buku dihapus dari koleksi")
+    undo.rekam_undo(undo.JENIS_HAPUS, buku["kode_buku"],
+                    {"buku": buku, "indeks": indeks})
     print("[OK] Buku '%s' dengan kode %s berhasil dihapus dari koleksi."
           % (buku["judul"], buku["kode_buku"]))

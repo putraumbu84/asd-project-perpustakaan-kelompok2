@@ -57,7 +57,10 @@ Struktur folder:
 asd-project-perpustakaan-kelompok2/
 |-- main.py          # Entry point: menu utama dan loop program
 |-- buku.py          # Data buku (Array of Struct) dan fungsi F1-F6
-|-- uji_fitur.py     # Pengujian otomatis Tahap 1
+|-- riwayat.py       # Tahap 2: Doubly Linked List (R1-R4)
+|-- undo.py          # Tahap 3: Stack (U1-U5)
+|-- antrean.py       # Tahap 4: Queue (Q1-Q6)
+|-- uji_fitur.py     # Pengujian otomatis Tahap 1 sampai 4
 `-- README.md        # Dokumentasi
 ```
 
@@ -71,6 +74,19 @@ asd-project-perpustakaan-kelompok2/
 | Marselus Salvano Tikung | F3 Cari Buku dan F4 Update Status | buku.py: cari_buku(), cari_berdasarkan_kode(), cari_berdasarkan_judul(), cari_indeks_by_kode(), kode_sudah_ada(), update_status_buku(), cetak_detail() |
 | Justin Putra Oktavian Lou | F6 Hapus Buku dan pengujian otomatis | buku.py: hapus_buku(), minta_konfirmasi(); uji_fitur.py |
 
-## Rencana Tahap Berikutnya
+## Tahap 2 sampai 4
 
-Linked List (riwayat peminjaman), Stack (undo peminjaman), Queue dan Tree (antrian pemesanan dan kategori genre), serta Sorting.
+| Tahap | Struktur Data | File | Fitur |
+|-------|---------------|------|-------|
+| 2 | Doubly Linked List (head dan tail) | riwayat.py | R1 catat riwayat otomatis, R2 tampilkan seluruh riwayat, R3 riwayat per buku, R4 riwayat terbaru |
+| 3 | Stack | undo.py | U1 rekam aksi, U2 pembalikan per jenis aksi, U3 undo satu aksi, U4 catat UNDO di riwayat, U5 lihat aksi terakhir |
+| 4 | Queue (collections.deque) | antrean.py | Q1 masuk antrean, Q2 layani antrean, Q3 lihat antrean, Q4 lihat terdepan, Q5 hitung antrean, Q6 catat riwayat dan reset Undo |
+
+Menu 7 sampai 14 pada main.py memanggil fitur tahap 2 sampai 4. Aksi layani antrean
+mengosongkan stack Undo karena aksi tersebut tidak dapat dibalik.
+
+Pengujian: `python uji_fitur.py` (harus menampilkan "SEMUA PENGUJIAN LULUS").
+
+## Rencana Berikutnya
+
+Tree (kategori genre) dan Sorting.
